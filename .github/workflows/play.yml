@@ -13,7 +13,7 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
@@ -22,7 +22,7 @@ jobs:
           mkdir _site
           cp -R index.html game _site/
           git rev-parse HEAD > _site/revision.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: last-tram-${{ github.event.pull_request.head.sha || github.sha }}
           path: _site/
@@ -30,7 +30,7 @@ jobs:
       - name: How to play this revision
         run: |
           echo 'Распакуйте ZIP из Artifacts и откройте `index.html` в браузере.' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         with:
           path: _site/
@@ -63,7 +63,7 @@ jobs:
           fi
       - name: Publish master
         if: steps.revision.outputs.current == 'true'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         id: deploy
       - name: Verify the published revision and entry page
         if: steps.revision.outputs.current == 'true'
